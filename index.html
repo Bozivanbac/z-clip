@@ -15,7 +15,6 @@
       --warning: #f59e0b;
       --slate: #0f172a;
       --slate-2: #1e293b;
-      --bg: #f1f5f9;
       --card: rgba(255, 255, 255, 0.92);
       --text: #0f172a;
       --muted: #475569;
@@ -28,9 +27,14 @@
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      background:
-        linear-gradient(rgba(15, 23, 42, 0.48), rgba(15, 23, 42, 0.56)),
-        url('logo-bg.jpg') center center / cover no-repeat fixed;
+      background-color: #0b2239;
+      background-image:
+        linear-gradient(rgba(7, 23, 40, 0.52), rgba(7, 23, 40, 0.62)),
+        url('logo-bg.jpg');
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
     }
     .hidden { display: none !important; }
 
@@ -90,11 +94,13 @@
     /* ================= 2. GLASSMORPHISM LOGIN/REGISTER ================= */
     #authScreen {
       position: fixed; inset: 0; z-index: 900;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(16,185,129,0.28), transparent 40%),
-        radial-gradient(circle at 85% 85%, rgba(249,115,22,0.20), transparent 40%),
-        linear-gradient(145deg, rgba(2,6,23,0.75) 0%, rgba(15,23,42,0.78) 55%, rgba(6,78,59,0.72) 100%),
-        url('logo-bg.jpg') center center / cover no-repeat;
+      background-color: #0b2239;
+      background-image:
+        linear-gradient(145deg, rgba(2,6,23,0.72) 0%, rgba(15,23,42,0.76) 55%, rgba(6,78,59,0.68) 100%),
+        url('logo-bg.jpg');
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
       display: flex; align-items: center; justify-content: center; padding: 20px;
       overflow-y: auto;
     }
@@ -140,11 +146,16 @@
 
     /* ================= 3. MAIN APP ================= */
     .topbar {
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(14px);
+      background-color: rgba(10, 25, 47, 0.72);
+      background-image:
+        linear-gradient(rgba(10, 25, 47, 0.72), rgba(10, 25, 47, 0.78)),
+        url('logo-bg.jpg');
+      background-position: center center;
+      background-size: cover;
+      backdrop-filter: blur(12px);
       color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 50;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      box-shadow: 0 4px 16px rgba(15,23,42,0.28);
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 4px 16px rgba(2,6,23,0.35);
     }
     .topbar-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 10px; }
@@ -153,9 +164,7 @@
       background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.4);
       display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
     }
-    .brand h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.1; }
-    .sync-line { font-size: 0.7rem; color: #6ee7b7; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
-    .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+    .brand h1 { font-size: 1.08rem; font-weight: 800; line-height: 1.1; }
 
     .top-actions { display: flex; gap: 6px; align-items: center; }
     .btn-top {
@@ -170,7 +179,7 @@
 
     /* VIP MEMBER CARD */
     .vip-card {
-      background: linear-gradient(135deg, rgba(15,23,42,0.92) 0%, rgba(6,95,70,0.92) 58%, rgba(4,120,87,0.92) 100%);
+      background: linear-gradient(135deg, rgba(15,23,42,0.90) 0%, rgba(6,95,70,0.90) 58%, rgba(4,120,87,0.90) 100%);
       backdrop-filter: blur(12px);
       border-radius: 20px; padding: 20px; color: #fff; position: relative; overflow: hidden;
       box-shadow: 0 12px 30px rgba(6, 78, 59, 0.42);
@@ -365,7 +374,6 @@
 <!-- ==================== 1. MÀN HÌNH VIDEO INTRO ==================== -->
 <div id="introScreen">
   <div class="intro-bg-fallback"></div>
-  <!-- Đặt file intro.mp4 cùng thư mục với index.html -->
   <video id="introVideo" autoplay muted loop playsinline>
     <source src="intro.mp4" type="video/mp4">
   </video>
@@ -424,7 +432,6 @@
         <div class="brand-icon">🏸</div>
         <div>
           <h1>Phúc An Badminton</h1>
-          <div class="sync-line" id="syncStatus"><span class="sync-dot"></span> Đang kết nối Firebase...</div>
         </div>
       </div>
       <div class="top-actions">
@@ -440,7 +447,6 @@
   <div class="container">
     <!-- ========== GIAO DIỆN KHÁCH HÀNG ========== -->
     <div id="customerView">
-      <!-- Thẻ Thành Viên VIP -->
       <div class="vip-card">
         <div class="vip-top">
           <div>
@@ -462,7 +468,6 @@
         </div>
       </div>
 
-      <!-- Nút Khai Báo 1 Chạm -->
       <button class="btn-checkin-hero" onclick="openCheckinSheet()">
         ⚡ KHAI BÁO ĐẾN SÂN (1 CHẠM)
       </button>
@@ -470,7 +475,6 @@
         <span>Bạn chưa có yêu cầu khai báo nào hôm nay.</span>
       </div>
 
-      <!-- Bảng Vàng Top 1-2-3 -->
       <div class="section-head">
         <h3>🏆 Bảng Vàng Người Chơi</h3>
         <span>Cập nhật trực tiếp</span>
@@ -480,7 +484,6 @@
         <div id="leaderboardRest"></div>
       </div>
 
-      <!-- Danh Sách Phần Thưởng (Voucher) -->
       <div class="section-head">
         <h3>🎁 Đổi Quà & Voucher</h3>
         <span>Nhận trực tiếp tại quầy</span>
@@ -496,7 +499,6 @@
         <button class="admin-tab" onclick="switchAdminTab('customers', this)">👥 Khách & Đổi Quà</button>
       </div>
 
-      <!-- Admin Tab 1: Duyệt điểm -->
       <div id="adminTabPending">
         <div class="card">
           <h3 style="font-size:1rem; margin-bottom:12px;">⏳ Yêu Cầu Chờ Admin Duyệt</h3>
@@ -517,7 +519,6 @@
         </div>
       </div>
 
-      <!-- Admin Tab 2: Quản lý Phần thưởng -->
       <div id="adminTabRewards" class="hidden">
         <div class="grid-2">
           <div class="card">
@@ -558,7 +559,6 @@
         </div>
       </div>
 
-      <!-- Admin Tab 3: Khách hàng & Đổi quà -->
       <div id="adminTabCustomers" class="hidden">
         <div class="card">
           <h3 style="font-size:1rem; margin-bottom:12px;">🎁 Đổi Quà Trực Tiếp Tại Quầy</h3>
@@ -690,7 +690,6 @@
     setTimeout(() => el.remove(), 3000);
   }
 
-  // Luồng Intro -> Auth -> Main
   window.finishIntro = () => {
     document.getElementById('introScreen').classList.add('hidden');
     if (currentPhone) {
@@ -738,10 +737,8 @@
     document.getElementById('authScreen').classList.remove('hidden');
   };
 
-  // Lắng nghe Firebase Realtime
   onValue(ref(db, 'badminton/users'), snap => {
     usersMap = snap.val() || {};
-    document.getElementById('syncStatus').innerHTML = '<span class="sync-dot"></span> Đã kết nối Firebase Realtime';
     renderAll();
   });
   onValue(ref(db, 'badminton/rewards'), snap => {
@@ -758,7 +755,6 @@
     renderAll();
   });
 
-  // Bottom Sheet Khai Báo 1 Chạm
   window.openCheckinSheet = () => {
     const u = usersMap[currentPhone] || { name: 'Khách', role: 'guest' };
     document.getElementById('sheetUserHint').textContent = `${u.name} (${u.phone || currentPhone}) • ${u.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'}`;
@@ -801,7 +797,6 @@
     toast(`Đã gửi khai báo +${points} pt! Chờ Admin duyệt.`);
   };
 
-  // Admin Actions
   window.approveRequest = async (id) => {
     const r = requestsMap[id];
     if (!r) return;
@@ -817,7 +812,6 @@
     toast('Đã từ chối yêu cầu.', true);
   };
 
-  // Admin CRUD Rewards
   document.getElementById('rewardManageForm').addEventListener('submit', async e => {
     e.preventDefault();
     const id = document.getElementById('editRewardId').value;
@@ -891,7 +885,6 @@
     const uArr = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).sort((a, b) => (b.points || 0) - (a.points || 0));
     const reqArr = Object.entries(requestsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
-    // VIP Card
     const me = usersMap[currentPhone];
     const myPts = me ? (me.points || 0) : 0;
     document.getElementById('vipName').textContent = me ? me.name : 'Khách Phúc An';
@@ -907,7 +900,6 @@
       document.getElementById('vipProgFill').style.width = `${pct}%`;
     }
 
-    // Latest status of current user
     const myLatest = reqArr.find(r => r.uid === currentPhone);
     const bar = document.getElementById('latestStatusBar');
     if (myLatest) {
@@ -915,7 +907,6 @@
       bar.innerHTML = `<span>Gần nhất: <b>${myLatest.slot}</b> (+${myLatest.points} pt)</span><span class="pill pill-${myLatest.status}">${stTxt}</span>`;
     }
 
-    // Podium Top 1-2-3
     const p1 = uArr[0], p2 = uArr[1], p3 = uArr[2];
     document.getElementById('podiumWrap').innerHTML = `
       <div class="podium-slot rank-2">
@@ -946,7 +937,6 @@
       </div>
     `).join('');
 
-    // Vouchers
     document.getElementById('customerRewardGrid').innerHTML = rwArr.map(r => {
       const canRedeem = myPts >= r.points;
       return `
@@ -968,7 +958,6 @@
       `;
     }).join('');
 
-    // Admin views
     const pending = reqArr.filter(r => r.status === 'pending');
     document.getElementById('adminPendingCount').textContent = pending.length;
     const dot = document.getElementById('pendingDot');
@@ -1011,7 +1000,6 @@
     `).join('');
   }
 
-  // Navigation Helpers
   window.switchMode = (mode) => {
     const isCust = mode === 'customer';
     document.getElementById('customerView').classList.toggle('hidden', !isCust);
