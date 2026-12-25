@@ -158,7 +158,7 @@
       box-shadow: 0 4px 16px rgba(2,6,23,0.35);
     }
     .topbar-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
     .brand-icon {
       width: 38px; height: 38px; border-radius: 10px;
       background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.4);
@@ -428,17 +428,14 @@
 <div id="mainApp" class="hidden">
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
+      <div class="brand" id="brandLogoBtn">
         <div class="brand-icon">🏸</div>
         <div>
           <h1>Phúc An Badminton</h1>
         </div>
       </div>
       <div class="top-actions">
-        <button class="btn-top active" id="btnModeCustomer" onclick="switchMode('customer')">Khách</button>
-        <button class="btn-top" id="btnModeAdmin" onclick="openAdminGate()">
-          🔐 Admin <span class="badge-dot hidden" id="pendingDot">0</span>
-        </button>
+        <button class="btn-top hidden" id="btnExitAdmin" onclick="switchMode('customer')">← Về trang khách</button>
         <button class="btn-top" onclick="logoutCustomer()" title="Đổi tài khoản">Đổi SĐT</button>
       </div>
     </div>
@@ -628,13 +625,13 @@
   </div>
 </div>
 
-<!-- ==================== MODAL PIN ADMIN ==================== -->
+<!-- ==================== MODAL MẬT KHẨU ADMIN ==================== -->
 <div class="modal-backdrop" id="pinModal">
   <div class="modal">
     <h3 style="margin-bottom:8px;">🔐 Đăng Nhập Admin</h3>
-    <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">Nhập mã PIN quản trị (mặc định: <b>1234</b>).</p>
+    <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">Nhập mật khẩu quản trị để tiếp tục.</p>
     <div class="form-group">
-      <input type="password" id="pinInput" placeholder="Nhập mã PIN..." maxlength="10" onkeydown="if(event.key==='Enter') verifyPin()">
+      <input type="password" id="pinInput" placeholder="Nhập mật khẩu..." onkeydown="if(event.key==='Enter') verifyPin()">
     </div>
     <div style="display:flex; gap:8px;">
       <button class="btn btn-secondary btn-block" onclick="closePinModal()">Hủy</button>
@@ -663,7 +660,7 @@
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
 
-  const ADMIN_PIN = '1234';
+  const ADMIN_PASS = 'PhucAn2026$';
   const DEFAULT_REWARDS = {
     rw_1: { icon: '🥤', name: '1 Chai nước suối / Revive', points: 10, desc: 'Nhận ngay tại quầy nước sân Phúc An.' },
     rw_2: { icon: '🎟️', name: 'Voucher giảm 20.000đ', points: 20, desc: 'Áp dụng cho 1 lượt đặt sân lẻ hoặc đánh ghép.' },
@@ -960,9 +957,6 @@
 
     const pending = reqArr.filter(r => r.status === 'pending');
     document.getElementById('adminPendingCount').textContent = pending.length;
-    const dot = document.getElementById('pendingDot');
-    dot.textContent = pending.length;
-    dot.classList.toggle('hidden', pending.length === 0);
 
     document.getElementById('adminPendingTable').innerHTML = pending.length ? pending.map(r => `
       <tr>
@@ -1000,12 +994,12 @@
     `).join('');
   }
 
+  // Navigation Helpers & Hidden Admin Gate (chạm 5 lần vào logo)
   window.switchMode = (mode) => {
     const isCust = mode === 'customer';
     document.getElementById('customerView').classList.toggle('hidden', !isCust);
     document.getElementById('adminView').classList.toggle('hidden', isCust);
-    document.getElementById('btnModeCustomer').classList.toggle('active', isCust);
-    document.getElementById('btnModeAdmin').classList.toggle('active', !isCust);
+    document.getElementById('btnExitAdmin').classList.toggle('hidden', isCust);
   };
   window.openAdminGate = () => {
     if (isAdminAuthenticated) return window.switchMode('admin');
@@ -1015,13 +1009,13 @@
   };
   window.closePinModal = () => document.getElementById('pinModal').classList.remove('open');
   window.verifyPin = () => {
-    if (document.getElementById('pinInput').value.trim() === ADMIN_PIN) {
+    if (document.getElementById('pinInput').value.trim() === ADMIN_PASS) {
       isAdminAuthenticated = true;
       window.closePinModal();
       window.switchMode('admin');
       toast('Đã đăng nhập quyền Admin');
     } else {
-      toast('Sai mã PIN! (Mặc định: 1234)', true);
+      toast('Sai mật khẩu quản trị!', true);
     }
   };
   window.switchAdminTab = (tab, btn) => {
@@ -1030,6 +1024,18 @@
     btn.parentElement.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
   };
+
+  let logoClicks = 0, logoTimer;
+  document.getElementById('brandLogoBtn').addEventListener('click', () => {
+    logoClicks++;
+    clearTimeout(logoTimer);
+    if (logoClicks >= 5) {
+      logoClicks = 0;
+      window.openAdminGate();
+    } else {
+      logoTimer = setTimeout(() => { logoClicks = 0; }, 1200);
+    }
+  });
 </script>
 </body>
 </html>
