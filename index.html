@@ -119,16 +119,16 @@
 
     .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
     .role-card {
-      padding: 12px 10px; border-radius: 12px; text-align: center; cursor: pointer;
+      padding: 16px 10px; border-radius: 12px; text-align: center; cursor: pointer;
       background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.14);
       color: #cbd5e1; transition: 0.2s;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     }
     .role-card.active {
       background: rgba(16,185,129,0.2); border-color: var(--neon); color: #fff;
     }
-    .role-card .r-icon { font-size: 1.4rem; margin-bottom: 4px; }
-    .role-card .r-name { font-size: 0.86rem; font-weight: 700; }
-    .role-card .r-sub { font-size: 0.7rem; color: #94a3b8; margin-top: 2px; }
+    .role-card .r-icon { font-size: 1.5rem; }
+    .role-card .r-name { font-size: 0.92rem; font-weight: 700; }
 
     /* ================= 3. MAIN APP ================= */
     .topbar {
@@ -386,13 +386,11 @@
         <div class="role-grid">
           <div class="role-card active" id="roleGuestCard" onclick="selectAuthRole('guest')">
             <div class="r-icon">🏃</div>
-            <div class="r-name">Khách vãng lai</div>
-            <div class="r-sub">1 giờ = +1 điểm</div>
+            <div class="r-name">Cá nhân</div>
           </div>
           <div class="role-card" id="roleLeaderCard" onclick="selectAuthRole('leader')">
             <div class="r-icon">👑</div>
             <div class="r-name">Trưởng nhóm</div>
-            <div class="r-sub">1 giờ = +1.5đ + thưởng</div>
           </div>
         </div>
       </div>
@@ -746,7 +744,7 @@
   // Bottom Sheet Khai Báo 1 Chạm
   window.openCheckinSheet = () => {
     const u = usersMap[currentPhone] || { name: 'Khách', role: 'guest' };
-    document.getElementById('sheetUserHint').textContent = `${u.name} (${u.phone || currentPhone}) • ${u.role === 'leader' ? 'Trưởng nhóm' : 'Khách vãng lai'}`;
+    document.getElementById('sheetUserHint').textContent = `${u.name} (${u.phone || currentPhone}) • ${u.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'}`;
     document.getElementById('sheetGroupWrap').classList.toggle('hidden', u.role !== 'leader');
     updatePreviewPoints();
     document.getElementById('checkinSheet').classList.add('open');
@@ -880,7 +878,7 @@
     const me = usersMap[currentPhone];
     const myPts = me ? (me.points || 0) : 0;
     document.getElementById('vipName').textContent = me ? me.name : 'Khách Phúc An';
-    document.getElementById('vipMeta').textContent = me ? `${me.phone || currentPhone} • ${me.role === 'leader' ? '👑 Trưởng nhóm' : '🏃 Khách vãng lai'}` : '';
+    document.getElementById('vipMeta').textContent = me ? `${me.phone || currentPhone} • ${me.role === 'leader' ? '👑 Trưởng nhóm' : '🏃 Cá nhân'}` : '';
     document.getElementById('vipPoints').textContent = myPts;
     document.getElementById('vipTierBadge').textContent = getTier(myPts);
 
@@ -907,19 +905,19 @@
         <div class="podium-medal">🥈</div>
         <div class="podium-name">${p2 ? p2.name : '—'}</div>
         <div class="podium-pts">${p2 ? (p2.points || 0) + ' pt' : '—'}</div>
-        <div class="podium-role">${p2 ? (p2.role === 'leader' ? 'Trưởng nhóm' : 'Vãng lai') : ''}</div>
+        <div class="podium-role">${p2 ? (p2.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân') : ''}</div>
       </div>
       <div class="podium-slot rank-1">
         <div class="podium-medal">👑</div>
         <div class="podium-name">${p1 ? p1.name : '—'}</div>
         <div class="podium-pts">${p1 ? (p1.points || 0) + ' pt' : '—'}</div>
-        <div class="podium-role">${p1 ? (p1.role === 'leader' ? 'Trưởng nhóm' : 'Vãng lai') : ''}</div>
+        <div class="podium-role">${p1 ? (p1.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân') : ''}</div>
       </div>
       <div class="podium-slot rank-3">
         <div class="podium-medal">🥉</div>
         <div class="podium-name">${p3 ? p3.name : '—'}</div>
         <div class="podium-pts">${p3 ? (p3.points || 0) + ' pt' : '—'}</div>
-        <div class="podium-role">${p3 ? (p3.role === 'leader' ? 'Trưởng nhóm' : 'Vãng lai') : ''}</div>
+        <div class="podium-role">${p3 ? (p3.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân') : ''}</div>
       </div>
     `;
     const rest = uArr.slice(3, 10);
@@ -963,7 +961,7 @@
     document.getElementById('adminPendingTable').innerHTML = pending.length ? pending.map(r => `
       <tr>
         <td><b>${r.name}</b><br><span style="font-size:0.78rem; color:var(--muted);">${r.phone}</span></td>
-        <td><span class="pill ${r.role === 'leader' ? 'pill-leader' : 'pill-guest'}">${r.role === 'leader' ? `Trưởng nhóm (${r.groupSize})` : 'Vãng lai'}</span></td>
+        <td><span class="pill ${r.role === 'leader' ? 'pill-leader' : 'pill-guest'}">${r.role === 'leader' ? `Trưởng nhóm (${r.groupSize})` : 'Cá nhân'}</span></td>
         <td>${r.hours}h • ${r.slot}<br><span style="font-size:0.75rem; color:var(--muted);">${r.createdAt}</span></td>
         <td><b style="color:var(--primary-dark);">+${r.points} pt</b></td>
         <td style="white-space:nowrap;">
@@ -989,7 +987,7 @@
       <tr>
         <td><b>${u.phone || u.uid}</b></td>
         <td>${u.name}</td>
-        <td><span class="pill ${u.role === 'leader' ? 'pill-leader' : 'pill-guest'}">${u.role === 'leader' ? 'Trưởng nhóm' : 'Vãng lai'}</span></td>
+        <td><span class="pill ${u.role === 'leader' ? 'pill-leader' : 'pill-guest'}">${u.role === 'leader' ? 'Trưởng nhóm' : 'Cá nhân'}</span></td>
         <td><b style="color:var(--primary-dark);">${u.points || 0} pt</b></td>
         <td>${u.lastUpdated || '—'}</td>
       </tr>
