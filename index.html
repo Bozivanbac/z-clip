@@ -101,4 +101,932 @@
     .auth-logo { text-align: center; margin-bottom: 20px; }
     .auth-logo .icon {
       width: 56px; height: 56px; margin: 0 auto 10px;
-      background: rgba(16,185,129
+      background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.5);
+      border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+    }
+    .auth-logo h2 { font-size: 1.35rem; font-weight: 800; }
+    .auth-logo p { font-size: 0.84rem; color: #94a3b8; margin-top: 4px; }
+
+    .glass-group { margin-bottom: 14px; }
+    .glass-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
+    .glass-input {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.55);
+      color: #fff; font-size: 0.96rem; outline: none;
+    }
+    .glass-input::placeholder { color: #64748b; }
+    .glass-input:focus { border-color: var(--neon); box-shadow: 0 0 0 3px rgba(16,185,129,0.25); }
+
+    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    .role-card {
+      padding: 12px 10px; border-radius: 12px; text-align: center; cursor: pointer;
+      background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.14);
+      color: #cbd5e1; transition: 0.2s;
+    }
+    .role-card.active {
+      background: rgba(16,185,129,0.2); border-color: var(--neon); color: #fff;
+    }
+    .role-card .r-icon { font-size: 1.4rem; margin-bottom: 4px; }
+    .role-card .r-name { font-size: 0.86rem; font-weight: 700; }
+    .role-card .r-sub { font-size: 0.7rem; color: #94a3b8; margin-top: 2px; }
+
+    /* ================= 3. MAIN APP ================= */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+      color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 50;
+      box-shadow: 0 4px 16px rgba(15,23,42,0.18);
+    }
+    .topbar-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.4);
+      display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+    }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.1; }
+    .sync-line { font-size: 0.7rem; color: #6ee7b7; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+    .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+
+    .top-actions { display: flex; gap: 6px; align-items: center; }
+    .btn-top {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+      color: #fff; padding: 7px 11px; border-radius: 9px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-top.active { background: var(--primary); border-color: var(--primary); }
+    .badge-dot { background: var(--danger); color: #fff; font-size: 0.68rem; padding: 1px 6px; border-radius: 999px; font-weight: 800; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 16px 14px 64px; }
+
+    /* VIP MEMBER CARD */
+    .vip-card {
+      background: linear-gradient(135deg, #0f172a 0%, #065f46 58%, #047857 100%);
+      border-radius: 20px; padding: 20px; color: #fff; position: relative; overflow: hidden;
+      box-shadow: 0 12px 30px rgba(6, 78, 59, 0.35);
+      margin-bottom: 16px; border: 1px solid rgba(52,211,153,0.3);
+    }
+    .vip-card::before {
+      content: ""; position: absolute; right: -30px; top: -40px; width: 160px; height: 160px;
+      border-radius: 50%; border: 2px solid rgba(255,255,255,0.08);
+    }
+    .vip-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2; }
+    .vip-tier {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(251,191,36,0.2); border: 1px solid rgba(251,191,36,0.5);
+      color: #fde68a; font-size: 0.72rem; font-weight: 800; padding: 3px 10px;
+      border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .vip-name { font-size: 1.3rem; font-weight: 800; margin-top: 8px; }
+    .vip-meta { font-size: 0.8rem; color: #a7f3d0; margin-top: 2px; }
+    .vip-points-box { text-align: right; }
+    .vip-points-num { font-size: 2.3rem; font-weight: 900; line-height: 1; color: #fef08a; }
+    .vip-points-label { font-size: 0.74rem; color: #a7f3d0; font-weight: 600; margin-top: 2px; }
+    .vip-progress { margin-top: 16px; position: relative; z-index: 2; }
+    .vip-prog-text { display: flex; justify-content: space-between; font-size: 0.76rem; color: #d1fae5; margin-bottom: 6px; }
+    .vip-prog-track { height: 8px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; }
+    .vip-prog-fill { height: 100%; background: linear-gradient(90deg, #34d399, #fde047); border-radius: 999px; transition: width 0.35s; }
+
+    /* ONE-TAP CHECKIN CTA */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 8px 24px rgba(249,115,22,0.42); }
+      50% { box-shadow: 0 10px 34px rgba(249,115,22,0.72); }
+    }
+    .btn-checkin-hero {
+      width: 100%; padding: 16px 20px; border: none; border-radius: 16px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #fff; font-size: 1.08rem; font-weight: 900; letter-spacing: 0.01em;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+      animation: pulseGlow 2.4s infinite; margin-bottom: 10px; transition: transform 0.15s;
+    }
+    .btn-checkin-hero:active { transform: scale(0.98); }
+    .latest-status-bar {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; font-size: 0.82rem; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    /* Section Headers & Cards */
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 10px; }
+    .section-head h3 { font-size: 1.02rem; font-weight: 800; color: var(--slate); }
+    .section-head span { font-size: 0.76rem; color: var(--muted); }
+
+    .card {
+      background: var(--card); border-radius: var(--radius); padding: 16px;
+      border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(15,23,42,0.04); margin-bottom: 14px;
+    }
+
+    /* PODIUM TOP 1-2-3 */
+    .podium {
+      display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 8px; align-items: end;
+      margin-bottom: 12px;
+    }
+    .podium-slot {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 8px; text-align: center; position: relative;
+    }
+    .podium-slot.rank-1 {
+      background: linear-gradient(180deg, #fefce8 0%, #ffffff 100%);
+      border: 2px solid #facc15; padding-top: 18px; padding-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(250,204,21,0.2);
+    }
+    .podium-slot.rank-2 { border-color: #cbd5e1; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); }
+    .podium-slot.rank-3 { border-color: #fdba74; background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%); }
+    .podium-medal { font-size: 1.5rem; margin-bottom: 4px; }
+    .podium-name { font-size: 0.84rem; font-weight: 800; color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .podium-pts { font-size: 0.9rem; font-weight: 900; color: var(--primary-dark); margin-top: 3px; }
+    .podium-role { font-size: 0.68rem; color: var(--muted); }
+
+    /* VOUCHER REWARD CARDS */
+    .voucher-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .voucher-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      display: flex; overflow: hidden; position: relative;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .voucher-left {
+      width: 72px; flex-shrink: 0; background: #ecfdf5;
+      border-right: 2px dashed #a7f3d0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 10px 4px;
+    }
+    .voucher-left .v-icon { font-size: 1.7rem; }
+    .voucher-left .v-pts { font-size: 0.72rem; font-weight: 900; color: var(--primary-dark); margin-top: 4px; }
+    .voucher-right { padding: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .voucher-name { font-size: 0.92rem; font-weight: 800; color: var(--slate); }
+    .voucher-desc { font-size: 0.76rem; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .voucher-status { font-size: 0.74rem; font-weight: 700; margin-top: 8px; }
+    .voucher-status.ok { color: var(--primary-dark); }
+    .voucher-status.lack { color: var(--accent-dark); }
+
+    /* Tables & Pills */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 480px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+    th { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; background: #f8fafc; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .pill-leader { background: #fef3c7; color: #b45309; }
+    .pill-guest { background: #e0f2fe; color: #0369a1; }
+    .pill-pending { background: #fef9c3; color: #a16207; }
+    .pill-approved { background: #dcfce7; color: #15803d; }
+    .pill-rejected { background: #fee2e2; color: #b91c1c; }
+
+    /* Buttons & Forms */
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 15px; font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+    .btn-secondary { background: #e2e8f0; color: var(--slate); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; color: #334155; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.92rem; background: #fff;
+    }
+
+    /* Admin Tabs */
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .admin-tab {
+      background: #fff; border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px;
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; color: var(--text);
+    }
+    .admin-tab.active { background: var(--slate); color: #fff; border-color: var(--slate); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* Bottom Sheet (Khai Báo 1 Chạm) */
+    .sheet-backdrop {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.6); z-index: 200;
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      background: #fff; width: 100%; max-width: 520px; border-radius: 24px 24px 0 0;
+      padding: 20px 20px 28px; animation: slideUp 0.22s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .sheet-handle { width: 42px; height: 5px; background: #cbd5e1; border-radius: 999px; margin: 0 auto 14px; }
+    .chip-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .chip-btn {
+      padding: 10px 6px; border: 1.5px solid var(--border); background: #f8fafc;
+      border-radius: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer; color: var(--slate);
+    }
+    .chip-btn.active { background: #ecfdf5; border-color: var(--primary); color: var(--primary-dark); }
+    .stepper {
+      display: flex; align-items: center; justify-content: space-between;
+      border: 1px solid var(--border); border-radius: 12px; padding: 6px 10px; background: #f8fafc;
+    }
+    .stepper button {
+      width: 36px; height: 36px; border: none; border-radius: 9px;
+      background: var(--slate); color: #fff; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+    }
+    .stepper span { font-size: 1.05rem; font-weight: 800; }
+
+    /* Modal PIN & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.6); z-index: 300;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 18px; padding: 22px; width: 100%; max-width: 380px; }
+    .toast-wrap { position: fixed; top: 14px; right: 14px; z-index: 400; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      background: var(--slate); color: #fff; padding: 11px 15px; border-radius: 10px;
+      font-size: 0.84rem; font-weight: 700; border-left: 4px solid var(--primary);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .toast.error { border-left-color: var(--danger); }
+  </style>
+</head>
+<body>
+
+<!-- ==================== 1. MÀN HÌNH VIDEO INTRO ==================== -->
+<div id="introScreen">
+  <div class="intro-bg-fallback"></div>
+  <!-- Thay đường dẫn src bên dưới bằng link video MP4 các pha đập cầu của sân bạn -->
+  <video id="introVideo" autoplay muted loop playsinline>
+    <source src="" type="video/mp4">
+  </video>
+  <div class="intro-overlay"></div>
+  <button class="btn-skip" onclick="finishIntro()">Bỏ qua ✕</button>
+
+  <div class="intro-content">
+    <div class="intro-badge">🏸 Phúc An Badminton Club</div>
+    <h1 class="intro-title">Đánh Hết Mình<br><span>Tích Điểm Xịn</span></h1>
+    <p class="intro-sub">Khai báo đến sân chỉ bằng 1 chạm — Theo dõi Bảng Vàng & đổi quà hấp dẫn trực tiếp tại quầy.</p>
+    <button class="btn-intro-start" onclick="finishIntro()">Bắt Đầu Ngay →</button>
+  </div>
+</div>
+
+<!-- ==================== 2. ĐĂNG NHẬP / ĐĂNG KÝ TỐI GIẢN ==================== -->
+<div id="authScreen" class="hidden">
+  <div class="glass-card">
+    <div class="auth-logo">
+      <div class="icon">🏸</div>
+      <h2>Phúc An Badminton</h2>
+      <p>Nhập SĐT & Họ tên để xem điểm và khai báo đến sân</p>
+    </div>
+
+    <form id="quickAuthForm">
+      <div class="glass-group">
+        <label>Số điện thoại</label>
+        <input type="tel" class="glass-input" id="authPhone" placeholder="VD: 0901234567" required>
+      </div>
+      <div class="glass-group">
+        <label>Họ và tên của bạn</label>
+        <input type="text" class="glass-input" id="authName" placeholder="VD: Anh Minh" required>
+      </div>
+      <div class="glass-group">
+        <label>Bạn tham gia với vai trò nào?</label>
+        <div class="role-grid">
+          <div class="role-card active" id="roleGuestCard" onclick="selectAuthRole('guest')">
+            <div class="r-icon">🏃</div>
+            <div class="r-name">Khách vãng lai</div>
+            <div class="r-sub">1 giờ = +1 điểm</div>
+          </div>
+          <div class="role-card" id="roleLeaderCard" onclick="selectAuthRole('leader')">
+            <div class="r-icon">👑</div>
+            <div class="r-name">Trưởng nhóm</div>
+            <div class="r-sub">1 giờ = +1.5đ + thưởng</div>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn-intro-start">Vào Sân & Xem Điểm</button>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== 3. ỨNG DỤNG CHÍNH ==================== -->
+<div id="mainApp" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🏸</div>
+        <div>
+          <h1>Phúc An Badminton</h1>
+          <div class="sync-line" id="syncStatus"><span class="sync-dot"></span> Đang kết nối Firebase...</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn-top active" id="btnModeCustomer" onclick="switchMode('customer')">Khách</button>
+        <button class="btn-top" id="btnModeAdmin" onclick="openAdminGate()">
+          🔐 Admin <span class="badge-dot hidden" id="pendingDot">0</span>
+        </button>
+        <button class="btn-top" onclick="logoutCustomer()" title="Đổi tài khoản">Đổi SĐT</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- ========== GIAO DIỆN KHÁCH HÀNG ========== -->
+    <div id="customerView">
+      <!-- Thẻ Thành Viên VIP -->
+      <div class="vip-card">
+        <div class="vip-top">
+          <div>
+            <span class="vip-tier" id="vipTierBadge">🥉 Hạng Đồng</span>
+            <div class="vip-name" id="vipName">Xin chào!</div>
+            <div class="vip-meta" id="vipMeta">SĐT • Vai trò</div>
+          </div>
+          <div class="vip-points-box">
+            <div class="vip-points-num" id="vipPoints">0</div>
+            <div class="vip-points-label">ĐIỂM HIỆN CÓ</div>
+          </div>
+        </div>
+        <div class="vip-progress">
+          <div class="vip-prog-text">
+            <span id="vipProgLabel">Mục tiêu quà kế tiếp</span>
+            <span id="vipProgPct">0%</span>
+          </div>
+          <div class="vip-prog-track"><div class="vip-prog-fill" id="vipProgFill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- Nút Khai Báo 1 Chạm -->
+      <button class="btn-checkin-hero" onclick="openCheckinSheet()">
+        ⚡ KHAI BÁO ĐẾN SÂN (1 CHẠM)
+      </button>
+      <div class="latest-status-bar" id="latestStatusBar">
+        <span>Bạn chưa có yêu cầu khai báo nào hôm nay.</span>
+      </div>
+
+      <!-- Bảng Vàng Top 1-2-3 -->
+      <div class="section-head">
+        <h3>🏆 Bảng Vàng Người Chơi</h3>
+        <span>Cập nhật trực tiếp</span>
+      </div>
+      <div class="podium" id="podiumWrap"></div>
+      <div class="card" id="leaderboardRestCard" style="padding:8px 14px;">
+        <div id="leaderboardRest"></div>
+      </div>
+
+      <!-- Danh Sách Phần Thưởng (Voucher) -->
+      <div class="section-head">
+        <h3>🎁 Đổi Quà & Voucher</h3>
+        <span>Nhận trực tiếp tại quầy</span>
+      </div>
+      <div class="voucher-grid" id="customerRewardGrid"></div>
+    </div>
+
+    <!-- ========== GIAO DIỆN ADMIN ========== -->
+    <div id="adminView" class="hidden">
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('pending', this)">⏳ Duyệt Điểm (<span id="adminPendingCount">0</span>)</button>
+        <button class="admin-tab" onclick="switchAdminTab('rewards', this)">🛠️ Quản Lý Quà</button>
+        <button class="admin-tab" onclick="switchAdminTab('customers', this)">👥 Khách & Đổi Quà</button>
+      </div>
+
+      <!-- Admin Tab 1: Duyệt điểm -->
+      <div id="adminTabPending">
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:12px;">⏳ Yêu Cầu Chờ Admin Duyệt</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Khách Hàng</th>
+                  <th>Vai Trò</th>
+                  <th>Chi Tiết Chơi</th>
+                  <th>Điểm Dự Kiến</th>
+                  <th>Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody id="adminPendingTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tab 2: Quản lý Phần thưởng -->
+      <div id="adminTabRewards" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="font-size:1rem;" id="rewardFormTitle">➕ Thêm Phần Thưởng Mới</h3>
+              <button class="btn btn-secondary btn-sm hidden" id="btnCancelEditReward" onclick="resetRewardForm()">Hủy</button>
+            </div>
+            <form id="rewardManageForm">
+              <input type="hidden" id="editRewardId">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Emoji</label>
+                  <input type="text" id="rwIcon" value="🎁" required>
+                </div>
+                <div class="form-group">
+                  <label>Điểm cần đổi</label>
+                  <input type="number" id="rwPoints" min="1" step="1" placeholder="VD: 15" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Tên phần thưởng</label>
+                <input type="text" id="rwName" placeholder="VD: 1 Chai Revive" required>
+              </div>
+              <div class="form-group">
+                <label>Mô tả ngắn</label>
+                <textarea id="rwDesc" rows="2" placeholder="VD: Nhận tại quầy nước sân Phúc An"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" id="btnSaveReward">Lưu Phần Thưởng</button>
+            </form>
+          </div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="font-size:1rem;">📋 Danh Sách Quà Hiện Có</h3>
+              <button class="btn btn-secondary btn-sm" onclick="restoreDefaultRewards()">Mặc định</button>
+            </div>
+            <div id="adminRewardList" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tab 3: Khách hàng & Đổi quà -->
+      <div id="adminTabCustomers" class="hidden">
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:12px;">🎁 Đổi Quà Trực Tiếp Tại Quầy</h3>
+          <form id="adminRedeemForm" class="grid-2" style="align-items:end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Chọn khách hàng</label>
+              <select id="redeemUserSelect" required></select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Chọn phần thưởng</label>
+              <select id="redeemRewardSelect" required></select>
+            </div>
+            <button type="submit" class="btn btn-accent" style="grid-column:1/-1;">Xác Nhận Trừ Điểm</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:10px;">👥 Toàn Bộ Khách Hàng</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>SĐT</th><th>Tên</th><th>Vai Trò</th><th>Điểm</th><th>Cập Nhật</th></tr></thead>
+              <tbody id="adminCustomerTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== BOTTOM SHEET: KHAI BÁO 1 CHẠM ==================== -->
+<div class="sheet-backdrop" id="checkinSheet" onclick="if(event.target===this) closeCheckinSheet()">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:4px;">⚡ Khai Báo Đến Sân</h3>
+    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;" id="sheetUserHint"></p>
+
+    <div class="form-group">
+      <label>Chọn số giờ chơi</label>
+      <div class="chip-row" id="hourChips">
+        <button type="button" class="chip-btn" onclick="setHours(1, this)">1 giờ</button>
+        <button type="button" class="chip-btn" onclick="setHours(1.5, this)">1.5 giờ</button>
+        <button type="button" class="chip-btn active" onclick="setHours(2, this)">2 giờ</button>
+        <button type="button" class="chip-btn" onclick="setHours(3, this)">3 giờ</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Số sân / Khung giờ</label>
+      <input type="text" id="ciSlot" value="Sân 2 • 19h-21h" placeholder="VD: Sân 1 • 18h-20h">
+    </div>
+
+    <div class="form-group hidden" id="sheetGroupWrap">
+      <label>Số người trong nhóm hôm nay (Trưởng nhóm)</label>
+      <div class="stepper">
+        <button type="button" onclick="changeGroupSize(-1)">−</button>
+        <span id="sheetGroupSize">6</span>
+        <button type="button" onclick="changeGroupSize(1)">+</button>
+      </div>
+    </div>
+
+    <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <span style="font-size:0.84rem; font-weight:600; color:#065f46;">Điểm dự kiến nhận:</span>
+      <b style="font-size:1.15rem; color:var(--primary-dark);" id="previewPoints">+2 pt</b>
+    </div>
+
+    <button class="btn btn-accent btn-block" style="padding:14px; font-size:1rem;" onclick="submitCheckin()">Gửi Yêu Cầu Chờ Admin Duyệt</button>
+  </div>
+</div>
+
+<!-- ==================== MODAL PIN ADMIN ==================== -->
+<div class="modal-backdrop" id="pinModal">
+  <div class="modal">
+    <h3 style="margin-bottom:8px;">🔐 Đăng Nhập Admin</h3>
+    <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">Nhập mã PIN quản trị (mặc định: <b>1234</b>).</p>
+    <div class="form-group">
+      <input type="password" id="pinInput" placeholder="Nhập mã PIN..." maxlength="10" onkeydown="if(event.key==='Enter') verifyPin()">
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-secondary btn-block" onclick="closePinModal()">Hủy</button>
+      <button class="btn btn-primary btn-block" onclick="verifyPin()">Xác Nhận</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, set, update, remove, onValue, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCyTMT3up3FRXjokd2RAwjfQ5SY2JR3y9U",
+    authDomain: "hethongtinhtoan.firebaseapp.com",
+    databaseURL: "https://hethongtinhtoan-default-rtdb.firebaseio.com",
+    projectId: "hethongtinhtoan",
+    storageBucket: "hethongtinhtoan.firebasestorage.app",
+    messagingSenderId: "34844367712",
+    appId: "1:34844367712:web:f661b9da7f77c663ac1c05",
+    measurementId: "G-ZG67QQWMPH"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  const ADMIN_PIN = '1234';
+  const DEFAULT_REWARDS = {
+    rw_1: { icon: '🥤', name: '1 Chai nước suối / Revive', points: 10, desc: 'Nhận ngay tại quầy nước sân Phúc An.' },
+    rw_2: { icon: '🎟️', name: 'Voucher giảm 20.000đ', points: 20, desc: 'Áp dụng cho 1 lượt đặt sân lẻ hoặc đánh ghép.' },
+    rw_3: { icon: '🏸', name: '1 Quả cầu lông thi đấu', points: 25, desc: 'Tặng kèm ngay khi ra sân.' },
+    rw_4: { icon: '🔥', name: 'Giảm 50% 1 buổi chơi', points: 50, desc: 'Dành cho thành viên thân thiết & trưởng nhóm.' }
+  };
+
+  let usersMap = {};
+  let rewardsMap = {};
+  let requestsMap = {};
+  let currentPhone = localStorage.getItem('pa_active_phone') || '';
+  let selectedAuthRole = 'guest';
+  let selectedHours = 2;
+  let selectedGroupSize = 6;
+  let isAdminAuthenticated = false;
+
+  function cleanPhone(p) { return (p || '').replace(/\D/g, ''); }
+
+  function toast(msg, isError = false) {
+    const el = document.createElement('div');
+    el.className = 'toast' + (isError ? ' error' : '');
+    el.textContent = msg;
+    document.getElementById('toastWrap').appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+
+  // Luồng Intro -> Auth -> Main
+  window.finishIntro = () => {
+    document.getElementById('introScreen').classList.add('hidden');
+    if (currentPhone) {
+      document.getElementById('mainApp').classList.remove('hidden');
+    } else {
+      document.getElementById('authScreen').classList.remove('hidden');
+    }
+  };
+
+  window.selectAuthRole = (role) => {
+    selectedAuthRole = role;
+    document.getElementById('roleGuestCard').classList.toggle('active', role === 'guest');
+    document.getElementById('roleLeaderCard').classList.toggle('active', role === 'leader');
+  };
+
+  document.getElementById('quickAuthForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const rawPhone = document.getElementById('authPhone').value.trim();
+    const key = cleanPhone(rawPhone);
+    const name = document.getElementById('authName').value.trim();
+    if (!key) return toast('Số điện thoại không hợp lệ!', true);
+
+    currentPhone = key;
+    localStorage.setItem('pa_active_phone', key);
+
+    if (!usersMap[key]) {
+      await set(ref(db, 'badminton/users/' + key), {
+        phone: rawPhone, name, role: selectedAuthRole, points: 0,
+        lastUpdated: new Date().toLocaleDateString('vi-VN')
+      });
+    } else {
+      await update(ref(db, 'badminton/users/' + key), { name, role: selectedAuthRole });
+    }
+
+    document.getElementById('authScreen').classList.add('hidden');
+    document.getElementById('mainApp').classList.remove('hidden');
+    toast(`Chào mừng ${name} đến sân Phúc An!`);
+    renderAll();
+  });
+
+  window.logoutCustomer = () => {
+    localStorage.removeItem('pa_active_phone');
+    currentPhone = '';
+    document.getElementById('mainApp').classList.add('hidden');
+    document.getElementById('authScreen').classList.remove('hidden');
+  };
+
+  // Lắng nghe Firebase Realtime
+  onValue(ref(db, 'badminton/users'), snap => {
+    usersMap = snap.val() || {};
+    document.getElementById('syncStatus').innerHTML = '<span class="sync-dot"></span> Đã kết nối Firebase Realtime';
+    renderAll();
+  });
+  onValue(ref(db, 'badminton/rewards'), snap => {
+    if (!snap.exists()) {
+      set(ref(db, 'badminton/rewards'), DEFAULT_REWARDS);
+      rewardsMap = { ...DEFAULT_REWARDS };
+    } else {
+      rewardsMap = snap.val() || {};
+    }
+    renderAll();
+  });
+  onValue(ref(db, 'badminton/requests'), snap => {
+    requestsMap = snap.val() || {};
+    renderAll();
+  });
+
+  // Bottom Sheet Khai Báo 1 Chạm
+  window.openCheckinSheet = () => {
+    const u = usersMap[currentPhone] || { name: 'Khách', role: 'guest' };
+    document.getElementById('sheetUserHint').textContent = `${u.name} (${u.phone || currentPhone}) • ${u.role === 'leader' ? 'Trưởng nhóm' : 'Khách vãng lai'}`;
+    document.getElementById('sheetGroupWrap').classList.toggle('hidden', u.role !== 'leader');
+    updatePreviewPoints();
+    document.getElementById('checkinSheet').classList.add('open');
+  };
+  window.closeCheckinSheet = () => document.getElementById('checkinSheet').classList.remove('open');
+
+  window.setHours = (h, btn) => {
+    selectedHours = h;
+    document.querySelectorAll('#hourChips .chip-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    updatePreviewPoints();
+  };
+  window.changeGroupSize = (delta) => {
+    selectedGroupSize = Math.max(2, selectedGroupSize + delta);
+    document.getElementById('sheetGroupSize').textContent = selectedGroupSize;
+    updatePreviewPoints();
+  };
+  function updatePreviewPoints() {
+    const u = usersMap[currentPhone] || { role: 'guest' };
+    const pts = u.role === 'leader' ? (selectedHours * 1.5 + selectedGroupSize * 0.5) : selectedHours;
+    document.getElementById('previewPoints').textContent = `+${Math.round(pts * 10) / 10} pt`;
+  }
+
+  window.submitCheckin = async () => {
+    const u = usersMap[currentPhone];
+    if (!u) return toast('Vui lòng đăng nhập lại!', true);
+    const slot = document.getElementById('ciSlot').value.trim() || 'Tại sân';
+    const points = Math.round((u.role === 'leader' ? (selectedHours * 1.5 + selectedGroupSize * 0.5) : selectedHours) * 10) / 10;
+    const now = new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+
+    await push(ref(db, 'badminton/requests'), {
+      uid: currentPhone, phone: u.phone || currentPhone, name: u.name, role: u.role,
+      hours: selectedHours, groupSize: u.role === 'leader' ? selectedGroupSize : 1,
+      slot, points, status: 'pending', createdAt: now, timestamp: Date.now()
+    });
+    closeCheckinSheet();
+    toast(`Đã gửi khai báo +${points} pt! Chờ Admin duyệt.`);
+  };
+
+  // Admin Actions
+  window.approveRequest = async (id) => {
+    const r = requestsMap[id];
+    if (!r) return;
+    const today = new Date().toLocaleDateString('vi-VN');
+    const existing = usersMap[r.uid] || { name: r.name, phone: r.phone, role: r.role, points: 0 };
+    const newPts = Math.round(((existing.points || 0) + r.points) * 10) / 10;
+    await update(ref(db, 'badminton/users/' + r.uid), { name: r.name, phone: r.phone, role: r.role, points: newPts, lastUpdated: today });
+    await update(ref(db, 'badminton/requests/' + id), { status: 'approved' });
+    toast(`Đã duyệt +${r.points} pt cho ${r.name}`);
+  };
+  window.rejectRequest = async (id) => {
+    await update(ref(db, 'badminton/requests/' + id), { status: 'rejected' });
+    toast('Đã từ chối yêu cầu.', true);
+  };
+
+  // Admin CRUD Rewards
+  document.getElementById('rewardManageForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const id = document.getElementById('editRewardId').value;
+    const data = {
+      icon: document.getElementById('rwIcon').value.trim() || '🎁',
+      name: document.getElementById('rwName').value.trim(),
+      points: parseInt(document.getElementById('rwPoints').value),
+      desc: document.getElementById('rwDesc').value.trim()
+    };
+    if (id) {
+      await set(ref(db, 'badminton/rewards/' + id), data);
+      toast('Đã cập nhật phần thưởng!');
+    } else {
+      await push(ref(db, 'badminton/rewards'), data);
+      toast('Đã thêm phần thưởng mới!');
+    }
+    resetRewardForm();
+  });
+  window.editReward = (id) => {
+    const r = rewardsMap[id];
+    if (!r) return;
+    document.getElementById('editRewardId').value = id;
+    document.getElementById('rwIcon').value = r.icon || '🎁';
+    document.getElementById('rwName').value = r.name || '';
+    document.getElementById('rwPoints').value = r.points || 10;
+    document.getElementById('rwDesc').value = r.desc || '';
+    document.getElementById('rewardFormTitle').textContent = '✏️ Chỉnh Sửa Phần Thưởng';
+    document.getElementById('btnSaveReward').textContent = 'Cập Nhật';
+    document.getElementById('btnCancelEditReward').classList.remove('hidden');
+  };
+  window.resetRewardForm = () => {
+    document.getElementById('rewardManageForm').reset();
+    document.getElementById('editRewardId').value = '';
+    document.getElementById('rwIcon').value = '🎁';
+    document.getElementById('rewardFormTitle').textContent = '➕ Thêm Phần Thưởng Mới';
+    document.getElementById('btnSaveReward').textContent = 'Lưu Phần Thưởng';
+    document.getElementById('btnCancelEditReward').classList.add('hidden');
+  };
+  window.deleteReward = async (id) => {
+    if (!confirm('Xóa phần thưởng này?')) return;
+    await remove(ref(db, 'badminton/rewards/' + id));
+    toast('Đã xóa phần thưởng.');
+  };
+  window.restoreDefaultRewards = async () => {
+    await set(ref(db, 'badminton/rewards'), DEFAULT_REWARDS);
+    toast('Đã khôi phục mặc định.');
+  };
+
+  document.getElementById('adminRedeemForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const uid = document.getElementById('redeemUserSelect').value;
+    const rwId = document.getElementById('redeemRewardSelect').value;
+    const u = usersMap[uid];
+    const rw = rewardsMap[rwId];
+    if (!u || !rw) return;
+    if ((u.points || 0) < rw.points) return toast(`Không đủ điểm! Hiện có: ${u.points || 0} pt`, true);
+    const newPts = Math.round(((u.points || 0) - rw.points) * 10) / 10;
+    await update(ref(db, 'badminton/users/' + uid), { points: newPts, lastUpdated: new Date().toLocaleDateString('vi-VN') });
+    toast(`Đã đổi "${rw.name}" cho ${u.name}. Còn ${newPts} pt`);
+  });
+
+  function getTier(pts) {
+    if (pts >= 100) return '💎 Hạng Kim Cương';
+    if (pts >= 50) return '🥇 Hạng Vàng';
+    if (pts >= 20) return '🥈 Hạng Bạc';
+    return '🥉 Hạng Đồng';
+  }
+
+  function renderAll() {
+    const rwArr = Object.entries(rewardsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => a.points - b.points);
+    const uArr = Object.entries(usersMap).map(([uid, u]) => ({ uid, ...u })).sort((a, b) => (b.points || 0) - (a.points || 0));
+    const reqArr = Object.entries(requestsMap).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+    // VIP Card
+    const me = usersMap[currentPhone];
+    const myPts = me ? (me.points || 0) : 0;
+    document.getElementById('vipName').textContent = me ? me.name : 'Khách Phúc An';
+    document.getElementById('vipMeta').textContent = me ? `${me.phone || currentPhone} • ${me.role === 'leader' ? '👑 Trưởng nhóm' : '🏃 Khách vãng lai'}` : '';
+    document.getElementById('vipPoints').textContent = myPts;
+    document.getElementById('vipTierBadge').textContent = getTier(myPts);
+
+    const nextRw = rwArr.find(r => r.points > myPts) || rwArr[rwArr.length - 1];
+    if (nextRw) {
+      const pct = Math.min(100, Math.round((myPts / nextRw.points) * 100));
+      document.getElementById('vipProgLabel').textContent = myPts >= nextRw.points ? `Đủ điểm đổi ${nextRw.name}!` : `Mục tiêu: ${nextRw.name} (${nextRw.points} pt)`;
+      document.getElementById('vipProgPct').textContent = `${pct}%`;
+      document.getElementById('vipProgFill').style.width = `${pct}%`;
+    }
+
+    // Latest status of current user
+    const myLatest = reqArr.find(r => r.uid === currentPhone);
+    const bar = document.getElementById('latestStatusBar');
+    if (myLatest) {
+      const stTxt = myLatest.status === 'pending' ? 'Chờ duyệt' : myLatest.status === 'approved' ? 'Đã duyệt' : 'Từ chối';
+      bar.innerHTML = `<span>Gần nhất: <b>${myLatest.slot}</b> (+${myLatest.points} pt)</span><span class="pill pill-${myLatest.status}">${stTxt}</span>`;
+    }
+
+    // Podium Top 1-2-3
+    const p1 = uArr[0], p2 = uArr[1], p3 = uArr[2];
+    document.getElementById('podiumWrap').innerHTML = `
+      <div class="podium-slot rank-2">
+        <div class="podium-medal">🥈</div>
+        <div class="podium-name">${p2 ? p2.name : '—'}</div>
+        <div class="podium-pts">${p2 ? (p2.points || 0) + ' pt' : '—'}</div>
+        <div class="podium-role">${p2 ? (p2.role === 'leader' ? 'Trưởng nhóm' : 'Vãng lai') : ''}</div>
+      </div>
+      <div class="podium-slot rank-1">
+        <div class="podium-medal">👑</div>
+        <div class="podium-name">${p1 ? p1.name : '—'}</div>
+        <div class="podium-pts">${p1 ? (p1.points || 0) + ' pt' : '—'}</div>
+        <div class="podium-role">${p1 ? (p1.role === 'leader' ? 'Trưởng nhóm' : 'Vãng lai') : ''}</div>
+      </div>
+      <div class="podium-slot rank-3">
+        <div class="podium-medal">🥉</div>
+        <div class="podium-name">${p3 ? p3.name : '—'}</div>
+        <div class="podium-pts">${p3 ? (p3.points || 0) + ' pt' : '—'}</div>
+        <div class="podium-role">${p3 ? (p3.role === 'leader' ? 'Trưởng nhóm' : 'Vãng lai') : ''}</div>
+      </div>
+    `;
+    const rest = uArr.slice(3, 10);
+    document.getElementById('leaderboardRestCard').classList.toggle('hidden', rest.length === 0);
+    document.getElementById('leaderboardRest').innerHTML = rest.map((u, idx) => `
+      <div style="display:flex; justify-content:space-between; padding:9px 4px; border-bottom:${idx < rest.length - 1 ? '1px solid var(--border)' : 'none'}; font-size:0.86rem;">
+        <span><b>#${idx + 4}</b> ${u.name}</span>
+        <b style="color:var(--primary-dark);">${u.points || 0} pt</b>
+      </div>
+    `).join('');
+
+    // Vouchers
+    document.getElementById('customerRewardGrid').innerHTML = rwArr.map(r => {
+      const canRedeem = myPts >= r.points;
+      return `
+        <div class="voucher-card">
+          <div class="voucher-left">
+            <div class="v-icon">${r.icon}</div>
+            <div class="v-pts">${r.points} pt</div>
+          </div>
+          <div class="voucher-right">
+            <div>
+              <div class="voucher-name">${r.name}</div>
+              <div class="voucher-desc">${r.desc || ''}</div>
+            </div>
+            <div class="voucher-status ${canRedeem ? 'ok' : 'lack'}">
+              ${canRedeem ? '✅ Đủ điểm đổi tại quầy' : `Còn thiếu ${(r.points - myPts).toFixed(1)} pt`}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Admin views
+    const pending = reqArr.filter(r => r.status === 'pending');
+    document.getElementById('adminPendingCount').textContent = pending.length;
+    const dot = document.getElementById('pendingDot');
+    dot.textContent = pending.length;
+    dot.classList.toggle('hidden', pending.length === 0);
+
+    document.getElementById('adminPendingTable').innerHTML = pending.length ? pending.map(r => `
+      <tr>
+        <td><b>${r.name}</b><br><span style="font-size:0.78rem; color:var(--muted);">${r.phone}</span></td>
+        <td><span class="pill ${r.role === 'leader' ? 'pill-leader' : 'pill-guest'}">${r.role === 'leader' ? `Trưởng nhóm (${r.groupSize})` : 'Vãng lai'}</span></td>
+        <td>${r.hours}h • ${r.slot}<br><span style="font-size:0.75rem; color:var(--muted);">${r.createdAt}</span></td>
+        <td><b style="color:var(--primary-dark);">+${r.points} pt</b></td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-primary btn-sm" onclick="approveRequest('${r.id}')">✓ Duyệt</button>
+          <button class="btn btn-danger btn-sm" onclick="rejectRequest('${r.id}')">✕</button>
+        </td>
+      </tr>
+    `).join('') : '<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:18px;">Không có yêu cầu chờ duyệt.</td></tr>';
+
+    document.getElementById('adminRewardList').innerHTML = rwArr.map(r => `
+      <div style="border:1px solid var(--border); border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div><b>${r.icon} ${r.name}</b> <span style="color:var(--accent-dark); font-size:0.8rem; font-weight:700;">(${r.points} pt)</span></div>
+        <div style="display:flex; gap:4px;">
+          <button class="btn btn-secondary btn-sm" onclick="editReward('${r.id}')">Sửa</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteReward('${r.id}')">Xóa</button>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('redeemRewardSelect').innerHTML = rwArr.map(r => `<option value="${r.id}">${r.icon} ${r.name} (${r.points} pt)</option>`).join('');
+    document.getElementById('redeemUserSelect').innerHTML = uArr.map(u => `<option value="${u.uid}">${u.name} (${u.phone}) — ${u.points || 0} pt</option>`).join('');
+    document.getElementById('adminCustomerTable').innerHTML = uArr.map(u => `
+      <tr>
+        <td><b>${u.phone || u.uid}</b></td>
+        <td>${u.name}</td>
+        <td><span class="pill ${u.role === 'leader' ? 'pill-leader' : 'pill-guest'}">${u.role === 'leader' ? 'Trưởng nhóm' : 'Vãng lai'}</span></td>
+        <td><b style="color:var(--primary-dark);">${u.points || 0} pt</b></td>
+        <td>${u.lastUpdated || '—'}</td>
+      </tr>
+    `).join('');
+  }
+
+  // Navigation Helpers
+  window.switchMode = (mode) => {
+    const isCust = mode === 'customer';
+    document.getElementById('customerView').classList.toggle('hidden', !isCust);
+    document.getElementById('adminView').classList.toggle('hidden', isCust);
+    document.getElementById('btnModeCustomer').classList.toggle('active', isCust);
+    document.getElementById('btnModeAdmin').classList.toggle('active', !isCust);
+  };
+  window.openAdminGate = () => {
+    if (isAdminAuthenticated) return window.switchMode('admin');
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinModal').classList.add('open');
+    setTimeout(() => document.getElementById('pinInput').focus(), 100);
+  };
+  window.closePinModal = () => document.getElementById('pinModal').classList.remove('open');
+  window.verifyPin = () => {
+    if (document.getElementById('pinInput').value.trim() === ADMIN_PIN) {
+      isAdminAuthenticated = true;
+      window.closePinModal();
+      window.switchMode('admin');
+      toast('Đã đăng nhập quyền Admin');
+    } else {
+      toast('Sai mã PIN! (Mặc định: 1234)', true);
+    }
+  };
+  window.switchAdminTab = (tab, btn) => {
+    ['Pending', 'Rewards', 'Customers'].forEach(t => document.getElementById('adminTab' + t).classList.add('hidden'));
+    document.getElementById('adminTab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove('hidden');
+    btn.parentElement.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  };
+</script>
+</body>
+</html>
