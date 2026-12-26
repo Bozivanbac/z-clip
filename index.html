@@ -455,6 +455,8 @@
     muted
     playsinline
     webkit-playsinline
+    x5-playsinline
+    x5-video-player-type="h5"
     disablepictureinpicture
     controlslist="nodownload nofullscreen noremoteplayback"
     preload="auto">
@@ -481,35 +483,64 @@
       v.controls = false;
       v.setAttribute('playsinline', '');
       v.setAttribute('webkit-playsinline', '');
+      v.setAttribute('x5-playsinline', '');
+      v.setAttribute('x5-video-player-type', 'h5');
       v.setAttribute('muted', '');
 
-      function forcePlay() {
+      var retryTimer = null;
+      var attempts = 0;
+
+      function tryAutoPlay() {
+        if (!v || v.ended || document.getElementById('introScreen').classList.contains('hidden')) {
+          if (retryTimer) clearInterval(retryTimer);
+          return;
+        }
         v.muted = true;
+        v.defaultMuted = true;
         v.volume = 0;
-        if (v.paused && !v.ended) {
+
+        if (v.paused) {
           var p = v.play();
-          if (p && p.catch) p.catch(function(){});
+          if (p !== undefined) {
+            p.then(function() {
+              if (retryTimer) clearInterval(retryTimer);
+            }).catch(function() {
+              attempts++;
+              if (attempts > 20 && retryTimer) clearInterval(retryTimer);
+            });
+          }
+        } else {
+          if (retryTimer) clearInterval(retryTimer);
         }
       }
 
       // Chạy hết video -> tự động vào trong
       v.addEventListener('ended', function() {
+        if (retryTimer) clearInterval(retryTimer);
         if (!document.getElementById('introScreen').classList.contains('hidden')) {
           if (typeof window.finishIntro === 'function') window.finishIntro();
         }
       });
 
+      // Thử phát ngay lập tức và lặp lại cho đến khi chạy được
       v.load();
-      forcePlay();
-      v.addEventListener('canplay', forcePlay);
-      v.addEventListener('loadeddata', forcePlay);
-      window.addEventListener('load', forcePlay);
-      document.addEventListener('DOMContentLoaded', forcePlay);
+      tryAutoPlay();
+      retryTimer = setInterval(tryAutoPlay, 250);
+
+      v.addEventListener('canplay', tryAutoPlay);
+      v.addEventListener('loadeddata', tryAutoPlay);
+      v.addEventListener('loadedmetadata', tryAutoPlay);
+      window.addEventListener('load', tryAutoPlay);
+      document.addEventListener('DOMContentLoaded', tryAutoPlay);
+      document.addEventListener('WeixinJSBridgeReady', tryAutoPlay, false);
       document.addEventListener('visibilitychange', function() {
-        if (!document.hidden) forcePlay();
+        if (!document.hidden) tryAutoPlay();
       });
-      document.addEventListener('touchstart', forcePlay, { once: true, passive: true });
-      document.addEventListener('click', forcePlay, { once: true });
+
+      // Dự phòng: chạm màn hình là chạy ngay
+      ['touchstart', 'click', 'pointerdown'].forEach(function(evt) {
+        document.addEventListener(evt, tryAutoPlay, { passive: true, once: true });
+      });
     })();
   </script>
 </div>
