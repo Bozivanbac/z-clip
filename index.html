@@ -434,7 +434,7 @@
 <!-- ==================== 1. MÀN HÌNH VIDEO INTRO ==================== -->
 <div id="introScreen">
   <div class="intro-bg-fallback"></div>
-  <video id="introVideo" autoplay muted loop playsinline webkit-playsinline preload="auto">
+  <video id="introVideo" autoplay muted loop playsinline>
     <source src="./1798195586040_1910054732141031101_5400434273354304974.mp4" type="video/mp4">
   </video>
   <div class="intro-overlay"></div>
@@ -715,7 +715,7 @@
         <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('faceCameraInput').click()">
           📷 Mở Camera Trước Chụp Ảnh
         </button>
-        <p style="font-size:0.74rem; color:var(--muted); margin-top:6px;">Ảnh được nén nhẹ để Admin duyệt nhanh và tự động xóa sau khi duyệt.</p>
+        <p style="font-size:0.74rem; color:var(--muted); margin-top:6px;">Ảnh tự động xóa sau khi được duyệt.</p>
       </div>
     </div>
 
@@ -810,15 +810,6 @@
 
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
-
-  // Tự động kích hoạt video intro trên điện thoại (iOS/Android)
-  const introVid = document.getElementById('introVideo');
-  if (introVid) {
-    introVid.play().catch(() => {});
-    document.getElementById('introScreen').addEventListener('touchstart', () => {
-      introVid.play().catch(() => {});
-    }, { once: true });
-  }
 
   const ADMIN_PASS = 'PhucAn2026$';
   const TOP_TIER_MIN_POINTS = 100;
