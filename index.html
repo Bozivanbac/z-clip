@@ -434,7 +434,7 @@
 <!-- ==================== 1. MÀN HÌNH VIDEO INTRO ==================== -->
 <div id="introScreen">
   <div class="intro-bg-fallback"></div>
-  <video id="introVideo" autoplay muted loop playsinline>
+  <video id="introVideo" autoplay muted loop playsinline webkit-playsinline preload="auto">
     <source src="./1798195586040_1910054732141031101_5400434273354304974.mp4" type="video/mp4">
   </video>
   <div class="intro-overlay"></div>
@@ -811,8 +811,17 @@
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
 
+  // Tự động kích hoạt video intro trên điện thoại (iOS/Android)
+  const introVid = document.getElementById('introVideo');
+  if (introVid) {
+    introVid.play().catch(() => {});
+    document.getElementById('introScreen').addEventListener('touchstart', () => {
+      introVid.play().catch(() => {});
+    }, { once: true });
+  }
+
   const ADMIN_PASS = 'PhucAn2026$';
-  const TOP_TIER_MIN_POINTS = 100; // Mốc Hạng Kim Cương (Cấp cao nhất)
+  const TOP_TIER_MIN_POINTS = 100;
 
   const DEFAULT_REWARDS = {
     rw_1: { icon: '🥤', name: '1 Chai nước suối / Revive', points: 10, targetRole: 'both', tierReq: 'normal', imageUrl: '', desc: 'Nhận ngay tại quầy nước sân Phúc An.' },
@@ -917,7 +926,6 @@
     renderAll();
   });
 
-  // ================= KHAI BÁO 1 CHẠM (TÍNH ĐIỂM MỚI + CHỤP MẶT CÁ NHÂN) =================
   window.openCheckinSheet = () => {
     const u = usersMap[currentPhone] || { name: 'Khách', role: 'guest' };
     const isLeader = u.role === 'leader';
@@ -957,7 +965,6 @@
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
-        // Nén nhỏ ảnh xuống tối đa 320px để Firebase siêu nhẹ
         const canvas = document.createElement('canvas');
         const maxW = 320;
         const scale = Math.min(1, maxW / img.width);
@@ -1017,7 +1024,6 @@
       points: newPts,
       lastUpdated: today
     });
-    // Xóa luôn ảnh khuôn mặt sau khi duyệt để tiết kiệm dung lượng Firebase
     await update(ref(db, 'badminton/requests/' + id), { status: 'approved', faceImg: null });
     toast(`Đã duyệt +${r.points} pt cho ${getDisplayName(existing)}`);
   };
@@ -1027,7 +1033,6 @@
     toast('Đã từ chối yêu cầu.', true);
   };
 
-  // ================= ADMIN: SỬA & XÓA TÀI KHOẢN KHÁCH =================
   window.openEditUser = (uid) => {
     const u = usersMap[uid];
     if (!u) return;
@@ -1067,7 +1072,6 @@
     toast(`Đã xóa tài khoản ${u.phone || uid}.`, true);
   };
 
-  // ================= ADMIN: QUẢN LÝ PHẦN THƯỞNG =================
   document.getElementById('rewardManageForm').addEventListener('submit', async e => {
     e.preventDefault();
     const id = document.getElementById('editRewardId').value;
