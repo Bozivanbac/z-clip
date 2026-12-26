@@ -39,9 +39,10 @@
     }
     .hidden { display: none !important; }
 
-    /* ================= 1. VIDEO INTRO SPLASH SCREEN (BẢN CŨ) ================= */
+    /* ================= 1. VIDEO INTRO SPLASH SCREEN (BẢN CŨ + TỐI ƯU MOBILE) ================= */
     #introScreen {
       position: fixed; inset: 0; z-index: 1000;
+      width: 100%; height: 100dvh;
       background: #020617;
       display: flex; flex-direction: column; justify-content: flex-end;
       overflow: hidden;
@@ -50,6 +51,16 @@
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; opacity: 0.72;
       pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    #introVideo::-webkit-media-controls,
+    #introVideo::-webkit-media-controls-enclosure,
+    #introVideo::-webkit-media-controls-play-button,
+    #introVideo::-webkit-media-controls-start-playback-button {
+      display: none !important;
+      -webkit-appearance: none;
     }
     .intro-bg-fallback {
       position: absolute; inset: 0;
@@ -62,6 +73,7 @@
     .intro-overlay {
       position: absolute; inset: 0; z-index: 1;
       background: linear-gradient(180deg, rgba(2,6,23,0.35) 0%, rgba(2,6,23,0.15) 35%, rgba(2,6,23,0.92) 85%, #020617 100%);
+      pointer-events: none;
     }
     .btn-skip {
       position: absolute; top: 20px; right: 18px; z-index: 3;
@@ -71,7 +83,7 @@
       cursor: pointer;
     }
     .intro-content {
-      position: relative; z-index: 2; padding: 32px 24px 44px;
+      position: relative; z-index: 2; padding: 32px 24px max(44px, env(safe-area-inset-bottom));
       text-align: center; color: #fff; max-width: 480px; margin: 0 auto; width: 100%;
     }
     .intro-badge {
@@ -432,12 +444,31 @@
 </head>
 <body>
 
-<!-- ==================== 1. MÀN HÌNH VIDEO INTRO (BẢN CŨ) ==================== -->
+<!-- ==================== 1. MÀN HÌNH VIDEO INTRO ==================== -->
 <div id="introScreen">
   <div class="intro-bg-fallback"></div>
-  <video id="introVideo" autoplay muted loop playsinline>
-    <source src="1798195586040_1910054732141031101_5400434273354304974.mp4" type="video/mp4">
+  <video id="introVideo" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" preload="auto" poster="./logo.jpg">
+    <source src="./1798195586040_1910054732141031101_5400434273354304974.mp4" type="video/mp4">
   </video>
+  <script>
+    (function() {
+      var v = document.getElementById('introVideo');
+      if (!v) return;
+      v.muted = true;
+      v.controls = false;
+      function forcePlay() {
+        var p = v.play();
+        if (p && p.catch) p.catch(function(){});
+      }
+      forcePlay();
+      v.addEventListener('pause', forcePlay);
+      document.addEventListener('visibilitychange', function() {
+        if (!document.hidden) forcePlay();
+      });
+      document.addEventListener('touchstart', forcePlay, { once: true });
+      document.addEventListener('click', forcePlay, { once: true });
+    })();
+  </script>
   <div class="intro-overlay"></div>
   <button class="btn-skip" onclick="finishIntro()">Bỏ qua ✕</button>
 
