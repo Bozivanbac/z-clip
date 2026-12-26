@@ -39,14 +39,17 @@
     }
     .hidden { display: none !important; }
 
-    /* ================= 1. VIDEO INTRO SPLASH SCREEN (KHÓA CỨNG PC & MOBILE) ================= */
+    /* ================= 1. VIDEO INTRO SPLASH SCREEN (BẢN CŨ) ================= */
     #introScreen {
       position: fixed; inset: 0; z-index: 1000;
-      width: 100%; height: 100dvh;
       background: #020617;
       display: flex; flex-direction: column; justify-content: flex-end;
       overflow: hidden;
-      isolation: isolate;
+    }
+    #introVideo {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.72;
+      pointer-events: none;
     }
     .intro-bg-fallback {
       position: absolute; inset: 0;
@@ -54,33 +57,21 @@
         radial-gradient(circle at 80% 20%, rgba(16,185,129,0.35), transparent 45%),
         radial-gradient(circle at 20% 80%, rgba(249,115,22,0.28), transparent 45%),
         linear-gradient(160deg, #020617 0%, #064e3b 55%, #0f172a 100%);
-      z-index: -1;
-    }
-    #introVideo {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      opacity: 0.78;
       z-index: 0;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-    }
-    #introVideo::-webkit-media-controls,
-    #introVideo::-webkit-media-controls-enclosure,
-    #introVideo::-webkit-media-controls-play-button,
-    #introVideo::-webkit-media-controls-start-playback-button {
-      display: none !important;
-      -webkit-appearance: none;
     }
     .intro-overlay {
       position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(180deg, rgba(2,6,23,0.30) 0%, rgba(2,6,23,0.12) 38%, rgba(2,6,23,0.90) 84%, #020617 100%);
-      pointer-events: none;
+      background: linear-gradient(180deg, rgba(2,6,23,0.35) 0%, rgba(2,6,23,0.15) 35%, rgba(2,6,23,0.92) 85%, #020617 100%);
+    }
+    .btn-skip {
+      position: absolute; top: 20px; right: 18px; z-index: 3;
+      background: rgba(255,255,255,0.16); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.25); color: #fff;
+      padding: 8px 15px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer;
     }
     .intro-content {
-      position: relative; z-index: 2; padding: 28px 22px max(36px, env(safe-area-inset-bottom));
+      position: relative; z-index: 2; padding: 32px 24px 44px;
       text-align: center; color: #fff; max-width: 480px; margin: 0 auto; width: 100%;
     }
     .intro-badge {
@@ -88,11 +79,11 @@
       background: rgba(16,185,129,0.22); border: 1px solid rgba(52,211,153,0.45);
       color: #6ee7b7; padding: 5px 14px; border-radius: 999px;
       font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .intro-title { font-size: clamp(1.75rem, 6vw, 2.2rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 10px; }
+    .intro-title { font-size: 2rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 10px; }
     .intro-title span { color: var(--neon); }
-    .intro-sub { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 22px; line-height: 1.45; }
+    .intro-sub { font-size: 0.94rem; color: #cbd5e1; margin-bottom: 26px; line-height: 1.45; }
     .btn-intro-start {
       width: 100%; padding: 15px 24px; border: none; border-radius: 14px;
       background: linear-gradient(135deg, #10b981, #059669);
@@ -441,30 +432,14 @@
 </head>
 <body>
 
-<!-- ==================== 1. MÀN HÌNH VIDEO INTRO ==================== -->
+<!-- ==================== 1. MÀN HÌNH VIDEO INTRO (BẢN CŨ) ==================== -->
 <div id="introScreen">
   <div class="intro-bg-fallback"></div>
-  <video id="introVideo" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" preload="auto" poster="./logo.jpg">
-    <source src="./1798195586040_1910054732141031101_5400434273354304974.mp4" type="video/mp4">
+  <video id="introVideo" autoplay muted loop playsinline>
+    <source src="1798195586040_1910054732141031101_5400434273354304974.mp4" type="video/mp4">
   </video>
-  <script>
-    (function() {
-      var v = document.getElementById('introVideo');
-      if (!v) return;
-      v.muted = true;
-      v.controls = false;
-      function forcePlay() {
-        var p = v.play();
-        if (p && p.catch) p.catch(function(){});
-      }
-      forcePlay();
-      v.addEventListener('pause', forcePlay);
-      document.addEventListener('visibilitychange', function() {
-        if (!document.hidden) forcePlay();
-      });
-    })();
-  </script>
   <div class="intro-overlay"></div>
+  <button class="btn-skip" onclick="finishIntro()">Bỏ qua ✕</button>
 
   <div class="intro-content">
     <div class="intro-badge">🏸 Phúc An Badminton Club</div>
