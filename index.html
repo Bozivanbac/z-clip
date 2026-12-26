@@ -44,7 +44,7 @@
     }
     .hidden { display: none !important; }
 
-    /* ================= 1. VIDEO INTRO SPLASH SCREEN (NGUYÊN BẢN NÉT, KHÔNG ZOOM, BỎ NÚT BỎ QUA) ================= */
+    /* ================= 1. VIDEO INTRO SPLASH SCREEN ================= */
     #introScreen {
       position: fixed; inset: 0; z-index: 1000;
       width: 100%; height: 100dvh;
@@ -443,13 +443,30 @@
 <!-- ==================== 1. MÀN HÌNH VIDEO INTRO ==================== -->
 <div id="introScreen">
   <div class="intro-bg-fallback"></div>
-  <video id="introVideo" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" preload="auto">
+  <video id="introVideo"
+    autoplay
+    muted
+    playsinline
+    webkit-playsinline
+    disablepictureinpicture
+    controlslist="nodownload nofullscreen noremoteplayback"
+    preload="auto">
     <source src="./intro.mp4" type="video/mp4">
   </video>
+  <div class="intro-overlay"></div>
+
+  <div class="intro-content">
+    <div class="intro-badge">🏸 Phúc An Badminton Club</div>
+    <h1 class="intro-title">Đánh Hết Mình<br><span>Tích Điểm Xịn</span></h1>
+    <p class="intro-sub">Khai báo đến sân chỉ bằng 1 chạm — Theo dõi Bảng Vàng & đổi quà hấp dẫn trực tiếp tại quầy.</p>
+    <button id="btnIntroStart" class="btn-intro-start" onclick="finishIntro()">Bắt Đầu Ngay →</button>
+  </div>
+
   <script>
     (function() {
       var v = document.getElementById('introVideo');
       if (!v) return;
+
       v.muted = true;
       v.defaultMuted = true;
       v.playsInline = true;
@@ -459,17 +476,23 @@
       v.setAttribute('muted', '');
 
       function forcePlay() {
-        if (v.paused) {
+        if (v.paused && !v.ended) {
           var p = v.play();
           if (p && p.catch) p.catch(function(){});
         }
       }
 
+      // Chạy hết video -> tự động vào trong
+      v.addEventListener('ended', function() {
+        if (!document.getElementById('introScreen').classList.contains('hidden')) {
+          if (typeof window.finishIntro === 'function') window.finishIntro();
+        }
+      });
+
       v.load();
       forcePlay();
       v.addEventListener('canplay', forcePlay);
       v.addEventListener('loadeddata', forcePlay);
-      v.addEventListener('pause', forcePlay);
       window.addEventListener('load', forcePlay);
       document.addEventListener('DOMContentLoaded', forcePlay);
       document.addEventListener('visibilitychange', function() {
@@ -479,14 +502,6 @@
       document.addEventListener('click', forcePlay, { once: true });
     })();
   </script>
-  <div class="intro-overlay"></div>
-
-  <div class="intro-content">
-    <div class="intro-badge">🏸 Phúc An Badminton Club</div>
-    <h1 class="intro-title">Đánh Hết Mình<br><span>Tích Điểm Xịn</span></h1>
-    <p class="intro-sub">Khai báo đến sân chỉ bằng 1 chạm — Theo dõi Bảng Vàng & đổi quà hấp dẫn trực tiếp tại quầy.</p>
-    <button class="btn-intro-start" onclick="finishIntro()">Bắt Đầu Ngay →</button>
-  </div>
 </div>
 
 <!-- ==================== 2. ĐĂNG KÝ / ĐĂNG NHẬP TỐI GIẢN ==================== -->
