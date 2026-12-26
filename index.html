@@ -39,7 +39,7 @@
     }
     .hidden { display: none !important; }
 
-    /* ================= 1. VIDEO INTRO SPLASH SCREEN (CHUẨN PC & MOBILE) ================= */
+    /* ================= 1. VIDEO INTRO SPLASH SCREEN (KHÓA CỨNG PC & MOBILE) ================= */
     #introScreen {
       position: fixed; inset: 0; z-index: 1000;
       width: 100%; height: 100dvh;
@@ -63,6 +63,16 @@
       opacity: 0.78;
       z-index: 0;
       pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    #introVideo::-webkit-media-controls,
+    #introVideo::-webkit-media-controls-enclosure,
+    #introVideo::-webkit-media-controls-play-button,
+    #introVideo::-webkit-media-controls-start-playback-button {
+      display: none !important;
+      -webkit-appearance: none;
     }
     .intro-overlay {
       position: absolute; inset: 0; z-index: 1;
@@ -434,9 +444,26 @@
 <!-- ==================== 1. MÀN HÌNH VIDEO INTRO ==================== -->
 <div id="introScreen">
   <div class="intro-bg-fallback"></div>
-  <video id="introVideo" autoplay muted loop playsinline webkit-playsinline preload="auto">
+  <video id="introVideo" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" preload="auto" poster="./logo.jpg">
     <source src="./1798195586040_1910054732141031101_5400434273354304974.mp4" type="video/mp4">
   </video>
+  <script>
+    (function() {
+      var v = document.getElementById('introVideo');
+      if (!v) return;
+      v.muted = true;
+      v.controls = false;
+      function forcePlay() {
+        var p = v.play();
+        if (p && p.catch) p.catch(function(){});
+      }
+      forcePlay();
+      v.addEventListener('pause', forcePlay);
+      document.addEventListener('visibilitychange', function() {
+        if (!document.hidden) forcePlay();
+      });
+    })();
+  </script>
   <div class="intro-overlay"></div>
 
   <div class="intro-content">
@@ -809,15 +836,6 @@
 
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
-
-  // Giữ video luôn phát làm nền trên cả điện thoại và máy tính
-  const introVid = document.getElementById('introVideo');
-  if (introVid) {
-    introVid.play().catch(() => {});
-    document.getElementById('introScreen').addEventListener('touchstart', () => {
-      introVid.play().catch(() => {});
-    }, { once: true });
-  }
 
   const ADMIN_PASS = 'PhucAn2026$';
   const TOP_TIER_MIN_POINTS = 100;
